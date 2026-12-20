@@ -1,0 +1,8 @@
+{
+  "scope": "系统电池状态快照器，无电池设备返回明确不可用状态，有电池时校验电量 0..100 并计算低电告警。",
+  "domain": "电池存在标志、电量 -1..101 与充电标志共 40 组电池状态校验。",
+  "mutant": [
+    "    let low_battery = !charging && percent <= 15;",
+    "    let low_battery = !charging && percent < 15;"
+  ]
+}
