@@ -1,7 +1,7 @@
 namespace os_battery;
 
 import std;
-import .internal.core;
+import .internal.os_battery_core;
 
 struct BatterySnapshot {
     ok:          bool = false,
@@ -21,7 +21,7 @@ fn battery_state(present: bool, percent: i64, charging: bool) -> BatterySnapshot
     if !present {
         return BatterySnapshot { ok: false, rc: 1, .. };
     }
-    if !core::valid_percent(percent) {
+    if !os_battery_core::valid_percent(percent) {
         return BatterySnapshot { ok: false, rc: 2, .. };
     }
     let low_battery = !charging && percent <= 15;

@@ -1,4 +1,4 @@
-namespace core;
+namespace os_battery_core;
 
 import std;
 
