@@ -11,13 +11,13 @@ struct BatterySnapshot {
     low_battery: bool = false,
 }
 
-fn battery_diagnostic(rc: i64) -> const u8[:] {
+inline fn battery_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "no battery present on host"; }
     return "battery percentage out of 0..100 bounds";
 }
 
-fn battery_state(present: bool, percent: i64, charging: bool) -> BatterySnapshot {
+inline fn battery_state(present: bool, percent: i64, charging: bool) -> BatterySnapshot {
     if !present {
         return BatterySnapshot { ok: false, rc: 1, .. };
     }
